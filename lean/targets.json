@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-091339-81D7-GhoshRamachandranConnectedFeketeLemniscateArea",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "For every compact connected $K\\subseteq\\mathbb C$ and every integer $n\\geq 1$, does every degree-$n$ Fekete polynomial $F_a$ of $K$ minimize unit-lemniscate area among the polynomials in $P_n(K)$? Equivalently, is it always true that\n$$\nm(\\Lambda_{F_a})\\leq m(\\Lambda_p)\n\\qquad\\text{for every }p\\in P_n(K)?\n$$",
+          "title": "Ghosh–Ramachandran’s question on Fekete polynomials and minimum lemniscate area for connected sets",
+          "value": "The question tests whether connectedness suffices for exact area minimization in each degree. Proposition 3.6 exhibits failure on disconnected compacts, and Theorem 3.3 establishes logarithmic-scale asymptotic optimality when the capacity exceeds one."
+        },
+        "zh": {
+          "statement": "对任意紧致连通集 $K\\subseteq\\mathbb C$ 和任意整数 $n\\geq 1$，$K$ 的每个 $n$ 次 Fekete 多项式 $F_a$ 是否都在 $P_n(K)$ 中使单位次水平集的面积最小？等价地，是否总有\n$$\nm(\\Lambda_{F_a})\\leq m(\\Lambda_p)\n\\qquad\\text{对所有 }p\\in P_n(K)?\n$$",
+          "title": "Ghosh–Ramachandran 关于连通集上 Fekete 多项式的面积最小化问题",
+          "value": "这个问题检验紧集的连通性能否保证 Fekete 多项式在每个次数都精确实现面积最小值。命题 3.6 给出了不连通紧集上的反例，定理 3.3 则证明容量大于 1 时的对数尺度渐近最优性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Subhajit Ghosh",
+          "Koushik Ramachandran"
+        ],
+        "locator": "§3, p. 10, first paragraph, immediately after the proof of Proposition 3.6 (“While the above proposition proves … We leave this as an open question”). Definitions in §1, p. 1, and §3, p. 4.",
+        "path": "README.md",
+        "prior_credit": "Ghosh and Ramachandran pose the connected-set question on p. 10 after Proposition 3.6. On p. 2 they report that the unit-lemniscate areas of the Fekete polynomials z^n−1 on the closed unit disk have a positive uniform lower bound c. They cite Erdős, Herzog and Piranian, Metric properties of polynomials (1958), reference [6], for ϑ(D)=0. By Eq. (1) on p. 1, some degree n admits a monic polynomial with all zeros in D whose unit-lemniscate area is below c, hence below that of the Fekete polynomial of the same degree. The closed unit disk is compact and connected, so this refutes the frozen comparison. Independently, the pinned TrureTuring Lean theorem gives a degree-four counterexample on the interval [−20,20].",
+        "revision": "cee64daf1c7c715db68e2300957fa224840788a0",
+        "sha256": "d67c298b7e869ec1690ebaf44a16360b2665ba7526f3331b0598978d9fd25411"
+      },
+      "state": "preparing",
+      "target_digest": "f5fcae70071ca174da90180aee0494fd488b93f97e935873d270637221f9b8c7"
+    }
+  }
 }
