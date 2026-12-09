@@ -24,6 +24,30 @@
           "value": "这个问题检验紧集的连通性能否保证 Fekete 多项式在每个次数都精确实现面积最小值。命题 3.6 给出了不连通紧集上的反例，定理 3.3 则证明容量大于 1 时的对数尺度渐近最优性。"
         }
       },
+      "review": {
+        "boundary_cases": "The target includes n=1 with an empty distance product and excludes n=0. An empty set has no admissible positive-length tuple. Multiple maximizers and repeated roots are permitted, and level-one boundary points are excluded by the strict sublevel.",
+        "correspondence": {
+          "conclusion": "For every such K, n and Fekete tuple, the associated polynomial has area less than or equal to the area of each competitor in P_n(K).",
+          "correspondence": "The Lean tuple objective and maximum encode §3 p. 4, with the equivalent unnormalized product and the degree-one empty product. The monic root condition and strict complex Lebesgue area encode §1 p. 1. The comparison implements exact minimization degree by degree.",
+          "definitions": "P_n(K) is the class of monic complex polynomials of degree n with every zero in K. Fekete tuples maximize the product of pairwise distances and give products of monic linear factors. Unit-lemniscate area is planar Lebesgue measure of the strict unit sublevel set.",
+          "hypotheses": "K is a compact connected subset of the complex plane and n is a positive integer. The Fekete tuple and all roots of each admissible competitor are in K.",
+          "reviewer": "site-review-WrP3vplpXA5Rdv0rvJ2ysMf84O17_xobgfomVDJ2FmY",
+          "scope": "The target is the exact connected-set question on p. 10, with no capacity cutoff in its wording. The written-result credit follows from pp. 1–2 and the closed-disk identification on p. 10. The pinned Lean result independently refutes the same universal comparison.",
+          "source_statement": "Subhajit Ghosh and Koushik Ramachandran, A note on the Erdős minimal area problem, arXiv:2604.03036v3, §3 p. 10 immediately after the proof of Proposition 3.6. Sections 1 and 3 supply the definitions on pp. 1 and 4."
+        },
+        "dependencies": "The source supplies P_n(K), area and the infimum in §1, and the Fekete objective and associated polynomial in §3. Mathlib supplies topology, complex norm and volume, finite products, and polynomial root and degree predicates.",
+        "domains": "The sets are subsets of ℂ, tuples are functions Fin n → ℂ, and competitors are polynomials over ℂ. Areas are extended nonnegative reals and are finite for the admitted polynomials.",
+        "evidence": {
+          "audit_sha256": "49b8ec1d2a7a58b1c8dca85cb2c373415bafc5c02eef11b29949f2b9efeacf30",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4fb9339eb7ed258cfcc4f9791fc11a3df35fcf060a2f0038c9cacb7858b515c3"
+        },
+        "nonvacuity": "The closed unit disk supplies an eligible set. Compactness gives maximizing tuples and any point in K yields an admissible repeated-root polynomial. The upstream quartic construction supplies a concrete eligible comparison with strict reverse inequality.",
+        "preparer": "site-publication-cee64daf1c7c715db68e2300957fa224840788a0",
+        "reviewer": "site-review-WrP3vplpXA5Rdv0rvJ2ysMf84O17_xobgfomVDJ2FmY",
+        "source_sha256": "d67c298b7e869ec1690ebaf44a16360b2665ba7526f3331b0598978d9fd25411",
+        "target_digest": "f5fcae70071ca174da90180aee0494fd488b93f97e935873d270637221f9b8c7"
+      },
       "source": {
         "authors": [
           "Subhajit Ghosh",
@@ -35,7 +59,7 @@
         "revision": "cee64daf1c7c715db68e2300957fa224840788a0",
         "sha256": "d67c298b7e869ec1690ebaf44a16360b2665ba7526f3331b0598978d9fd25411"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f5fcae70071ca174da90180aee0494fd488b93f97e935873d270637221f9b8c7"
     }
   }
