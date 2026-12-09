@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every compact connected $K\\subseteq\\mathbb C$ and every integer $n\\geq 1$, does every degree-$n$ Fekete polynomial $F_a$ of $K$ minimize unit-lemniscate area among the polynomials in $P_n(K)$?",
+      "id": "compact-connected-domain",
+      "lean_fragment": "  ∀ (K : Set ℂ) (n : ℕ), 1 ≤ n → ∀ a : Fin n → ℂ,\n    IsConnected K → IsCompact K → feketeIsTuple K a →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\prod_{1\\leq i<j\\leq n}|a_i-a_j|$",
+      "id": "pairwise-distance-objective",
+      "lean_fragment": "  ∏ i : Fin n, ∏ j ∈ Finset.Ioi i, ‖a i - a j‖",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An $n$-tuple $a=(a_1,\\dots,a_n)\\in K^n$ is Fekete if it maximizes $\\prod_{1\\leq i<j\\leq n}|a_i-a_j|$ over all of $K^n$.",
+      "id": "fekete-maximality",
+      "lean_fragment": "  (∀ i, a i ∈ K) ∧ ∀ b : Fin n → ℂ, (∀ i, b i ∈ K) →\n    feketeVandermonde b ≤ feketeVandermonde a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $P_n(K)$ be the monic complex polynomials of degree $n$ whose zeros all lie in $K$, with repeated zeros allowed.",
+      "id": "admissible-polynomial",
+      "lean_fragment": "  p.Monic ∧ p.natDegree = n ∧ ∀ z : ℂ, p.IsRoot z → z ∈ K",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\Lambda_p=\\{z\\in\\mathbb C:|p(z)|<1\\}$ and let $m$ denote planar Lebesgue measure.",
+      "id": "strict-unit-area",
+      "lean_fragment": "  MeasureTheory.volume {z : ℂ | ‖p.eval z‖ < 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The associated polynomial is $F_a(z)=\\prod_{i=1}^n(z-a_i)$.",
+      "id": "fekete-polynomial",
+      "lean_fragment": "      feketeLemniscateArea (∏ i : Fin n, (Polynomial.X - Polynomial.C (a i))) ≤",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "m(\\Lambda_{F_a})\\leq m(\\Lambda_p)\n\\qquad\\text{for every }p\\in P_n(K)?",
+      "id": "exact-area-comparison",
+      "lean_fragment": "    ∀ p : Polynomial ℂ, feketeAdmissible K n p →\n      feketeLemniscateArea (∏ i : Fin n, (Polynomial.X - Polynomial.C (a i))) ≤\n        feketeLemniscateArea p",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-cee64daf1c7c715db68e2300957fa224840788a0",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean target states the universal comparison. TrureTuring's pinned result supplies an explicit formal disproof using two monic quartics on the compact connected real interval [−20,20].",
+      "credit": "Ghosh and Ramachandran pose the question on p. 10. Their p. 2 reports a uniform positive lower bound for Fekete areas on the closed unit disk and credits Erdős, Herzog and Piranian, reference [6], for zero infimum on the disk. Together these facts refute the comparison.",
+      "motivation": "The paragraph after Proposition 3.6 asks whether connectedness guarantees exact minimization of each degree's unit-lemniscate area. Theorem 3.3 establishes logarithmic-scale asymptotic optimality when capacity is greater than one.",
+      "statement": "For every compact connected $K\\subseteq\\mathbb C$ and every integer $n\\geq 1$, does every degree-$n$ Fekete polynomial $F_a$ of $K$ minimize unit-lemniscate area among the polynomials in $P_n(K)$? Equivalently, is it always true that\n$$\nm(\\Lambda_{F_a})\\leq m(\\Lambda_p)\n\\qquad\\text{for every }p\\in P_n(K)?\n$$",
+      "title": "Ghosh–Ramachandran’s question on Fekete polynomials and minimum lemniscate area for connected sets"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 命题保留全称的面积比较。TrureTuring 的固定声明在紧致连通的实区间 [−20,20] 上用两个首一四次多项式给出显式形式化反例。",
+      "credit": "Ghosh 与 Ramachandran 在第 10 页提出问题。第 2 页指出闭单位圆盘上 Fekete 多项式的面积有统一正下界，并引用 Erdős、Herzog 与 Piranian 的文献 [6] 给出的零下确界。结合式 (1) 即可得到否证。",
+      "motivation": "命题 3.6 后的问题询问，紧集的连通性能否保证 Fekete 多项式在每个次数精确实现单位次水平集的最小面积。定理 3.3 给出了容量大于一时的对数尺度渐近最优性。",
+      "statement": "对任意紧致连通集 $K\\subseteq\\mathbb C$ 和任意整数 $n\\geq 1$，$K$ 的每个 $n$ 次 Fekete 多项式 $F_a$ 是否都在 $P_n(K)$ 中使单位次水平集的面积最小？等价地，是否总有\n$$\nm(\\Lambda_{F_a})\\leq m(\\Lambda_p)\n\\qquad\\text{对所有 }p\\in P_n(K)?\n$$",
+      "title": "Ghosh–Ramachandran 关于连通集上 Fekete 多项式的面积最小化问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-091339-81D7-GhoshRamachandranConnectedFeketeLemniscateArea",
+  "review_scope": {
+    "boundary_cases": "The target includes n=1 with an empty distance product and excludes n=0. An empty set has no admissible positive-length tuple. Multiple maximizers and repeated roots are permitted, and level-one boundary points are excluded by the strict sublevel.",
+    "correspondence": {
+      "conclusion": "For every such K, n and Fekete tuple, the associated polynomial has area less than or equal to the area of each competitor in P_n(K).",
+      "correspondence": "The Lean tuple objective and maximum encode §3 p. 4, with the equivalent unnormalized product and the degree-one empty product. The monic root condition and strict complex Lebesgue area encode §1 p. 1. The comparison implements exact minimization degree by degree.",
+      "definitions": "P_n(K) is the class of monic complex polynomials of degree n with every zero in K. Fekete tuples maximize the product of pairwise distances and give products of monic linear factors. Unit-lemniscate area is planar Lebesgue measure of the strict unit sublevel set.",
+      "hypotheses": "K is a compact connected subset of the complex plane and n is a positive integer. The Fekete tuple and all roots of each admissible competitor are in K.",
+      "reviewer": "site-review-WrP3vplpXA5Rdv0rvJ2ysMf84O17_xobgfomVDJ2FmY",
+      "scope": "The target is the exact connected-set question on p. 10, with no capacity cutoff in its wording. The written-result credit follows from pp. 1–2 and the closed-disk identification on p. 10. The pinned Lean result independently refutes the same universal comparison.",
+      "source_statement": "Subhajit Ghosh and Koushik Ramachandran, A note on the Erdős minimal area problem, arXiv:2604.03036v3, §3 p. 10 immediately after the proof of Proposition 3.6. Sections 1 and 3 supply the definitions on pp. 1 and 4."
+    },
+    "dependencies": "The source supplies P_n(K), area and the infimum in §1, and the Fekete objective and associated polynomial in §3. Mathlib supplies topology, complex norm and volume, finite products, and polynomial root and degree predicates.",
+    "domains": "The sets are subsets of ℂ, tuples are functions Fin n → ℂ, and competitors are polynomials over ℂ. Areas are extended nonnegative reals and are finite for the admitted polynomials.",
+    "nonvacuity": "The closed unit disk supplies an eligible set. Compactness gives maximizing tuples and any point in K yields an admissible repeated-root polynomial. The upstream quartic construction supplies a concrete eligible comparison with strict reverse inequality.",
+    "preparer": "site-publication-cee64daf1c7c715db68e2300957fa224840788a0",
+    "reviewer": "site-review-WrP3vplpXA5Rdv0rvJ2ysMf84O17_xobgfomVDJ2FmY",
+    "source_sha256": "d67c298b7e869ec1690ebaf44a16360b2665ba7526f3331b0598978d9fd25411",
+    "target_digest": "f5fcae70071ca174da90180aee0494fd488b93f97e935873d270637221f9b8c7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Subhajit Ghosh",
+      "Koushik Ramachandran"
+    ],
+    "locator": "§3, p. 10, first paragraph, immediately after the proof of Proposition 3.6 (“While the above proposition proves … We leave this as an open question”). Definitions in §1, p. 1, and §3, p. 4.",
+    "path": "README.md",
+    "prior_credit": "Ghosh and Ramachandran pose the connected-set question on p. 10 after Proposition 3.6. On p. 2 they report that the unit-lemniscate areas of the Fekete polynomials z^n−1 on the closed unit disk have a positive uniform lower bound c. They cite Erdős, Herzog and Piranian, Metric properties of polynomials (1958), reference [6], for ϑ(D)=0. By Eq. (1) on p. 1, some degree n admits a monic polynomial with all zeros in D whose unit-lemniscate area is below c, hence below that of the Fekete polynomial of the same degree. The closed unit disk is compact and connected, so this refutes the frozen comparison. Independently, the pinned TrureTuring Lean theorem gives a degree-four counterexample on the interval [−20,20].",
+    "revision": "cee64daf1c7c715db68e2300957fa224840788a0",
+    "sha256": "d67c298b7e869ec1690ebaf44a16360b2665ba7526f3331b0598978d9fd25411"
+  },
+  "source_digest": "d67c298b7e869ec1690ebaf44a16360b2665ba7526f3331b0598978d9fd25411",
+  "sources": {
+    "README.md": {
+      "sha256": "d67c298b7e869ec1690ebaf44a16360b2665ba7526f3331b0598978d9fd25411"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.MeasureTheory.Measure.Lebesgue.Complex\nimport Mathlib.Algebra.Polynomial.BigOperators\nimport Mathlib.Algebra.Polynomial.Roots\nimport Mathlib.Order.Interval.Finset.Fin\nimport Mathlib.Topology.Connected.Basic\n\nopen scoped BigOperators ENNReal\n\n/-- The product of pairwise distances, with one factor for each pair i < j. -/\nnoncomputable def feketeVandermonde {n : ℕ} (a : Fin n → ℂ) : ℝ :=\n  ∏ i : Fin n, ∏ j ∈ Finset.Ioi i, ‖a i - a j‖\n\n/-- A Fekete tuple maximizes the product of pairwise distances on K^n. -/\ndef feketeIsTuple (K : Set ℂ) {n : ℕ} (a : Fin n → ℂ) : Prop :=\n  (∀ i, a i ∈ K) ∧ ∀ b : Fin n → ℂ, (∀ i, b i ∈ K) →\n    feketeVandermonde b ≤ feketeVandermonde a\n\n/-- The monic degree-n polynomials with every complex root in K. -/\ndef feketeAdmissible (K : Set ℂ) (n : ℕ) (p : Polynomial ℂ) : Prop :=\n  p.Monic ∧ p.natDegree = n ∧ ∀ z : ℂ, p.IsRoot z → z ∈ K\n\n/-- Planar Lebesgue measure of the strict unit sublevel set. -/\nnoncomputable def feketeLemniscateArea (p : Polynomial ℂ) : ℝ≥0∞ :=\n  MeasureTheory.volume {z : ℂ | ‖p.eval z‖ < 1}\n\n/-- The exact minimization question after Proposition 3.6. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (K : Set ℂ) (n : ℕ), 1 ≤ n → ∀ a : Fin n → ℂ,\n    IsConnected K → IsCompact K → feketeIsTuple K a →\n    ∀ p : Polynomial ℂ, feketeAdmissible K n p →\n      feketeLemniscateArea (∏ i : Fin n, (Polynomial.X - Polynomial.C (a i))) ≤\n        feketeLemniscateArea p\n",
+    "state": "preparing",
+    "target_digest": "f5fcae70071ca174da90180aee0494fd488b93f97e935873d270637221f9b8c7"
+  },
+  "target_id": "proposition"
+}

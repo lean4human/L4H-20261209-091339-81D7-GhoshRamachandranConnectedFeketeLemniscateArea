@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The guard includes n=1 and excludes n=0. Lean's IsConnected includes nonemptiness, and an empty K could supply no tuple of positive length.",
+      "clause": "compact-connected-domain",
+      "conclusion": "For an eligible K, n and tuple, the remaining quantifier compares the associated polynomial with every degree-n admissible competitor.",
+      "definitions": "The topology is the usual one on ℂ. A function Fin n → ℂ represents an ordered n-tuple.",
+      "dependencies": "Mathlib supplies IsCompact and IsConnected on the complex plane, and the natural-number guard enforces the positive degree convention.",
+      "hypotheses": "Compactness and connectedness are explicit hypotheses. The question after Proposition 3.6 places no numerical restriction on capacity.",
+      "nonvacuity": "The closed unit disk and the embedded real interval [−20,20] are both nonempty compact connected subsets of ℂ.",
+      "quantifiers": "Every subset K of ℂ is tested under the compactness and connectedness hypotheses, and every positive integer degree and Fekete tuple is covered.",
+      "scope_and_credit": "Compactness comes from §1 of the paper and connectedness from the question immediately after Proposition 3.6 on p. 10.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The product is 1 when n=1. If two different indices have the same entry, their distance factor is zero.",
+      "clause": "pairwise-distance-objective",
+      "conclusion": "The product contains one distance factor for each unordered pair of distinct indices, in the increasing index order.",
+      "definitions": "Finset.Ioi i implements the strict index order. The complex norm of the difference is the Euclidean distance.",
+      "dependencies": "Finite products and the usual complex norm give a nonnegative real objective. Positive powers preserve maximizers of that objective for n≥2.",
+      "hypotheses": "The objective is defined for every complex tuple. Membership in K is imposed by the separate Fekete predicate.",
+      "nonvacuity": "For n=2 the tuple (−1,1) has exactly one distance factor, and its product is 2.",
+      "quantifiers": "The outer product runs over every index i, and the inner product runs over every index j strictly after i.",
+      "scope_and_credit": "The proof of Theorem 3.1 on p. 4 displays the power 2/[n(n−1)] for the normalized objective. The frozen product selects the same maximizers and defines the empty-product case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n=1 every one-point tuple in K is Fekete. In a singleton K the constant tuple also maximizes for higher degrees.",
+      "clause": "fekete-maximality",
+      "conclusion": "The inequality is in the maximizing direction, with the rival product bounded above by the product of a.",
+      "definitions": "The ordered tuple space K^n is represented by pointwise membership for a function on Fin n.",
+      "dependencies": "Existence follows from the finite product of compact spaces and continuity of the distance product. The predicate itself expresses membership and a pointwise upper bound.",
+      "hypotheses": "Both the candidate and each rival tuple are constrained to K. Compactness is supplied by the outer proposition when existence is needed.",
+      "nonvacuity": "For any nonempty compact K and positive n, its finite product is nonempty and compact, and the continuous distance product attains a maximum.",
+      "quantifiers": "Each coordinate of a lies in K, and every tuple b with every coordinate in K is included in the maximality comparison.",
+      "scope_and_credit": "This is the maximizing tuple recalled in the proof of Theorem 3.1, §3 p. 4. The paper's definition allows all maximizing tuples.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated roots are allowed. At n=1 the candidates are the linear factors z−a with a in K.",
+      "clause": "admissible-polynomial",
+      "conclusion": "Exactly the polynomials represented by the product in §1 qualify, by factorization of monic polynomials over ℂ into linear factors with multiplicity.",
+      "definitions": "Monic and natDegree = n impose a leading coefficient of one and exact degree n. IsRoot is the vanishing of polynomial evaluation.",
+      "dependencies": "Mathlib provides the polynomial predicates. Complex factorization identifies their admissible class with the source's root-product description.",
+      "hypotheses": "The competitor satisfies all three conditions at the same K and n as the Fekete tuple.",
+      "nonvacuity": "Given a point a in a nonempty K, the polynomial (z−a)^n belongs to P_n(K) for each positive n.",
+      "quantifiers": "The outer target ranges over every complex polynomial p, and the root condition ranges over every complex number z.",
+      "scope_and_credit": "The definition is in the opening paragraphs of §1 p. 1. It retains the monicity, exact degree and restriction on every zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Points with |p(z)|=1 are excluded by the strict inequality. For p(z)=z−a the sublevel set is the open unit disk about a.",
+      "clause": "strict-unit-area",
+      "conclusion": "The resulting extended nonnegative real compares ordinary finite planar areas on the admitted positive-degree polynomials, whose strict sublevel sets are bounded.",
+      "definitions": "Evaluation followed by complex norm gives |p(z)|. Mathlib volume on ℂ is planar Lebesgue measure.",
+      "dependencies": "The imports supply Mathlib's volume on ℂ and polynomial evaluation. Continuity gives an open, hence measurable, sublevel set.",
+      "hypotheses": "The strict inequality and level one apply to both polynomials in the target, independently of their root positions.",
+      "nonvacuity": "For an admitted polynomial, continuity and the presence of a complex root put a nonempty open disk inside the sublevel set.",
+      "quantifiers": "The area definition applies to each polynomial p and measures the sublevel set over the entire complex plane.",
+      "scope_and_credit": "Section 1 p. 1 gives the strict unit lemniscate and planar Lebesgue measure, and equation (1) uses these areas.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 the product is a single linear factor. Coincident coordinates, if present, give the corresponding repeated factors.",
+      "clause": "fekete-polynomial",
+      "conclusion": "The product is monic of degree n and lies in P_n(K). Its area appears on the left of the target comparison.",
+      "definitions": "Polynomial.X − Polynomial.C (a i) is the monic linear factor evaluating to z−a_i.",
+      "dependencies": "The factors and evaluation are provided by Mathlib polynomials. Monicity, additivity of degree for the monic factors and the root-product property give admissibility.",
+      "hypotheses": "Pointwise tuple membership ensures that each zero of the finite product lies in K, and the tuple has the prescribed positive length.",
+      "nonvacuity": "A maximizer on any nonempty compact K supplies a polynomial of the required form, including the explicit disk and interval examples.",
+      "quantifiers": "One linear factor is included for each coordinate of every qualifying Fekete tuple a.",
+      "scope_and_credit": "The proof of Theorem 3.1, §3 p. 4, constructs the associated monic Fekete polynomial from precisely these factors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A tie is permitted, and the degree-one competitors are translates with equal area. A single larger-degree failure refutes the universal claim.",
+      "clause": "exact-area-comparison",
+      "conclusion": "The frozen direction is the positive non-strict comparison. A qualifying competitor with strictly smaller area establishes its negation.",
+      "definitions": "Since the associated polynomial is itself admissible, being no larger in area than every competitor is equivalent to attaining A_n(K).",
+      "dependencies": "Equation (1) supplies the infimum interpretation. The pinned theorem result proves the negation of the definitionally matching universal comparison.",
+      "hypotheses": "The two areas use the same K, the same positive degree and the same strict unit sublevel definition.",
+      "nonvacuity": "The paper's disk facts give a qualifying pair by the infimum in equation (1). The Lean proof gives an explicit qualifying pair of quartics on [−20,20].",
+      "quantifiers": "The pairwise comparison is universal in every compact connected K, positive degree, maximizing tuple and admissible competitor.",
+      "scope_and_credit": "Ghosh and Ramachandran ask the question on p. 10. Their p. 2 observations together with the zero disk infimum credited to Erdős, Herzog and Piranian yield a written disproof. TrureTuring supplies the interval disproof in Lean.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4fb9339eb7ed258cfcc4f9791fc11a3df35fcf060a2f0038c9cacb7858b515c3",
+  "repository": "lean4human/L4H-20261209-091339-81D7-GhoshRamachandranConnectedFeketeLemniscateArea",
+  "reviewer_operation": "site-review-WrP3vplpXA5Rdv0rvJ2ysMf84O17_xobgfomVDJ2FmY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The paragraph after Proposition 3.6 on p. 10 asks whether Fekete polynomials minimize area when K is connected. Section 1 p. 1 supplies compactness, positive degrees, the root-constrained monic class, planar Lebesgue measure and strict unit lemniscates. Section 3 p. 4 supplies all maximizing tuples and their associated products. The frozen definitions implement those objects, including the equivalent unnormalized objective for n≥2 and the degree-one empty product. The positive comparison against every admissible polynomial exactly expresses attainment of the infimum in equation (1). For the written-result credit, take the uniform positive lower bound c for the areas of z^n−1 on the closed unit disk D from p. 2. The same paragraph credits Erdős, Herzog and Piranian with ϑ(D)=0. Thus some n has A_n(D)<c and some admissible polynomial in that degree has area below c. Its area is strictly smaller than that of z^n−1, one of the Fekete polynomials in that degree. Section 4 p. 10 identifies D as the closed disc. The written deduction addresses the full frozen proposition by negation. TrureTuring separately proves the negation with an explicit degree-four comparison on a compact connected interval.",
+  "source_digest": "d67c298b7e869ec1690ebaf44a16360b2665ba7526f3331b0598978d9fd25411",
+  "target_id": "proposition"
+}
